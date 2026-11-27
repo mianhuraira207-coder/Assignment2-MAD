@@ -12,6 +12,7 @@ import {
 import CustomInput from '../components/CustomInput';
 import CustomButton from '../components/CustomButton';
 import FooterLink from '../components/FooterLink';
+import showAlert from '../utils/showAlert';
 
 export default function LoginScreen({ users, goToSignUp }) {
   const [email, setEmail] = useState('');
@@ -21,7 +22,7 @@ export default function LoginScreen({ users, goToSignUp }) {
     const cleanEmail = email.trim().toLowerCase();
 
     if (!cleanEmail || !password) {
-      Alert.alert('Missing Fields', 'Please enter email and password.');
+      showAlert('Missing Fields', 'Please enter email and password.');
       return;
     }
 
@@ -31,11 +32,11 @@ export default function LoginScreen({ users, goToSignUp }) {
     );
 
     if (foundUser) {
-      Alert.alert('Success', 'User login successfully');
+      showAlert('Success', 'User login successfully');
       setEmail('');
       setPassword('');
     } else {
-      Alert.alert('Error', 'User not found');
+      showAlert('Error', 'User not found');
     }
   };
 
@@ -73,7 +74,7 @@ export default function LoginScreen({ users, goToSignUp }) {
 
         <TouchableOpacity
           style={styles.forgot}
-          onPress={() => Alert.alert('Forgot Password', 'Password reset is not available yet.')}
+          onPress={() => showAlert('Forgot Password', 'Password reset is not available yet.')}
         >
           <Text style={styles.forgotText}>Forgot Password ?</Text>
         </TouchableOpacity>
@@ -90,13 +91,13 @@ export default function LoginScreen({ users, goToSignUp }) {
         <CustomButton
           title="Continue with Google"
           variant="outline"
-          onPress={() => Alert.alert('Google', 'Google sign-in coming soon.')}
+          onPress={() => showAlert('Google', 'Google sign-in coming soon.')}
           icon={<Text style={styles.googleG}>G</Text>}
         />
         <CustomButton
           title="Continue with Facebook"
           variant="outline"
-          onPress={() => Alert.alert('Facebook', 'Facebook sign-in coming soon.')}
+          onPress={() => showAlert('Facebook', 'Facebook sign-in coming soon.')}
           icon={
             <View style={styles.fbCircle}>
               <Text style={styles.fbF}>f</Text>

@@ -12,6 +12,7 @@ import {
 import CustomInput from '../components/CustomInput';
 import CustomButton from '../components/CustomButton';
 import FooterLink from '../components/FooterLink';
+import showAlert from '../utils/showAlert';
 
 export default function SignUpScreen({ users, onRegister, goToLogin }) {
   const [fullName, setFullName] = useState('');
@@ -24,19 +25,19 @@ export default function SignUpScreen({ users, onRegister, goToLogin }) {
     const cleanEmail = email.trim().toLowerCase();
 
     if (!fullName.trim() || !cleanEmail || !password) {
-      Alert.alert('Missing Fields', 'Full Name, Email and Password are required.');
+      showAlert('Missing Fields', 'Full Name, Email and Password are required.');
       return;
     }
     if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) {
-      Alert.alert('Invalid Email', 'Please enter a valid email address.');
+      showAlert('Invalid Email', 'Please enter a valid email address.');
       return;
     }
     if (password.length < 6) {
-      Alert.alert('Weak Password', 'Password must be at least 6 characters.');
+      showAlert('Weak Password', 'Password must be at least 6 characters.');
       return;
     }
     if (users.some((u) => u.email === cleanEmail)) {
-      Alert.alert('Already Registered', 'An account with this email already exists.');
+      showAlert('Already Registered', 'An account with this email already exists.');
       return;
     }
 
@@ -48,7 +49,7 @@ export default function SignUpScreen({ users, onRegister, goToLogin }) {
       phone: phone.trim(),
     };
 
-    Alert.alert('Success', 'Account created successfully. Please log in.');
+    showAlert('Success', 'Account created successfully. Please log in.');
     onRegister(newUser); // saves to array in App.js and switches to Login
 
     // clear form
